@@ -83,7 +83,8 @@
     myths: ["wine", "charcoal", "wine2", "night", "wine", "charcoal", "wine2", "night", "wine", "charcoal"],
     power: ["wine", "charcoal", "wine2", "night", "wine", "charcoal", "wine2", "night", "wine", "charcoal", "wine2", "night", "wine2"],
     types: ["wine2", "charcoal", "wine", "night", "wine2", "charcoal", "night"],
-    jargon: ["wine2", "night"]
+    jargon: ["wine2", "night"],
+    close: ["pinkdeep"]
   };
 
   /* ---------- pro tip drawers (every chapter that carries one) ---------- */
@@ -132,6 +133,25 @@
     const size = () => LG.style.setProperty("--lbh", bar.offsetHeight + "px"); size(); addEventListener("resize", size);
     window.__lingoReset = () => { q.value = ""; letter = ""; apply(); };
     apply(); }
+
+  /* ---------- contents: the printed contents page as a menu. Esc or the cross closes it; Tab stays inside while it is open. ---------- */
+  const CP = $("#contents"), cBtn = $(".cbtn");
+  if (CP) { const links = $$("a", CP), cx = $(".cx", CP);
+    const setC = open => { CP.hidden = !open; cBtn.setAttribute("aria-expanded", open); document.documentElement.style.overflow = open ? "hidden" : "";
+      if (open) { CP.scrollTop = 0; links[0].focus(); } else cBtn.focus(); };
+    cBtn.addEventListener("click", () => setC(CP.hidden));
+    cx.addEventListener("click", () => setC(false));
+    addEventListener("keydown", e => { if (CP.hidden) return;
+      if (e.key === "Escape") setC(false);
+      else if (e.key === "Tab") { const f = [...links, cx], k = f.indexOf(document.activeElement);
+        if (e.shiftKey && k <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (k < 0 || k === f.length - 1)) { e.preventDefault(); f[0].focus(); } } });
+    links.forEach(a => a.addEventListener("click", e => { e.preventDefault(); setC(false);
+      const id = a.getAttribute("href").slice(1), t = document.getElementById(id); let y;
+      if (a.dataset.reset && window.__lingoReset) window.__lingoReset();
+      if (a.dataset.beat) y = t.offsetTop + (t.offsetHeight - innerHeight) * ((+a.dataset.beat + .5) / $$(".beat", t).length);
+      else if (t.matches("main > section")) y = t.offsetTop;
+      else { const bar = $(".lbar"); y = t.getBoundingClientRect().top + scrollY - (50 + (bar ? bar.offsetHeight : 0) + 18); }
+      scrollTo(0, Math.round(y)); history.replaceState(null, "", "#" + id); t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); })); }
 
   /* ---------- scroll loop ---------- */
   let ticking = false;

@@ -25,6 +25,7 @@ The journey carries every printed word of the book (checked by `tools/copycheck.
 | footer 14 | Chapter 14 · Jargon and lingo | Chapter footer label (navigation). |
 | lingo letters | All B C D E G H L M O P R S T U V W Z | First-letter filter buttons in the Jargon lookup. |
 | lingo none | No term matches | Shown when a search or letter matches no term. |
+| footer 15 | Chapter 15 · Close | Chapter footer label (navigation). |
 
 The ink line along the bottom is decoration (aria-hidden). Its label reads "Pencil" until the Exchange step is reached and "Ink" after it, with the word "Illustrative" beneath. It does not move on its own; it is redrawn only as the page scrolls.
 
@@ -48,3 +49,9 @@ Stage D notes. Also journey furniture in the Jargon lookup, not printed: the sea
 Carried as printed: the For Sale description repeats the chapter's opening paragraph.
 
 Two punctuation changes: the cheat-sheet line reads "play like a pro... and throw around the lingo" (the print splits it across two pages with an ellipsis on each), and Special conditions reads "The fine print that can change everything. Read it! Nuff said." (the print breaks the line after "everything" with no full stop).
+
+Stage E notes. The printed contents page (page 2) is carried as the Contents menu in the header: the word "Contents" and the fourteen printed entries, in print order, each a link to its chapter. The printed page numbers are not carried, because a web page has no pages; the entries are numbered 01 to 14 instead. The header button repeats the word "Contents"; the close control is a cross with the screen-reader name "Close contents".
+
+Two menu labels are corrected on the web. The printed contents lists "NSW Auction Process", but the chapter is titled NSW Buying Process, so the menu reads "NSW Buying Process". The printed contents lists "Auction Day Checklist" on page 21, but the book has no checklist page; the menu reads "Buyer's Checklist" and opens the checklist built from the ten printed power-move headings (Stage C).
+
+The closing chapter carries the printed web address as a link to https://envoqueproperty.com.au.

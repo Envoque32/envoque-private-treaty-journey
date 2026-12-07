@@ -10,6 +10,8 @@ URL=sys.argv[1]; SAB='--sabotage' in sys.argv
 pages=[int(x) for x in sys.argv[sys.argv.index('--pages')+1].split(',')]
 secs=sys.argv[sys.argv.index('--sections')+1].split(',')
 FX=json.load(open('../declared_fixes_all.json'))['pt']
+import os
+if os.path.exists('qa/journey_fixes.json'): FX=FX+json.load(open('qa/journey_fixes.json'))   # journey-only label corrections (the Contents menu), logged in docs/added-lines.md
 ADDED_ALL=json.load(open('qa/added_copy.json')) if __import__('os').path.exists('qa/added_copy.json') else {}
 # only the declared lines that live in the sections being checked count (a declared word elsewhere must not hide or invent a difference here)
 ADDED={k:v['text'] for k,v in ADDED_ALL.items() if set(v['sections'])&set(secs)}
