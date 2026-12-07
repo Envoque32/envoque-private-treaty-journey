@@ -46,5 +46,35 @@
   "sections": [
    "welcome"
   ]
+ },
+ "footer_05": {
+  "text": "Chapter 05 · Meet your buying journey",
+  "sections": [
+   "journey"
+  ]
+ },
+ "footer_06": {
+  "text": "Chapter 06 · NSW buying process",
+  "sections": [
+   "process"
+  ]
+ },
+ "footer_07": {
+  "text": "Chapter 07 · The fundamentals",
+  "sections": [
+   "fundamentals"
+  ]
+ },
+ "footer_08": {
+  "text": "Chapter 08 · How to make an offer",
+  "sections": [
+   "offer"
+  ]
+ },
+ "footer_09": {
+  "text": "Chapter 09 · Dealing with agents, vendors, private sellers",
+  "sections": [
+   "dealing"
+  ]
  }
 }

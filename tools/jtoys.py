@@ -45,7 +45,7 @@ async def run(b,VW,VH):
     if VW>820:
         await pg.evaluate("scrollTo(0,0)"); await pg.wait_for_timeout(400)
         ids=await pg.evaluate("[...document.querySelectorAll('.rail a')].map(a=>a.getAttribute('href').slice(1))")
-        want=await pg.evaluate("[...document.querySelectorAll('main > section[data-name]')].map(s=>s.id)"); chk(ids==want and len(ids)==5,f'{VW} rail has one dot per chapter {ids}')
+        want=await pg.evaluate("[...document.querySelectorAll('main > section[data-name]')].map(s=>s.id)"); chk(ids==want and len(ids)>=5,f'{VW} rail has one dot per chapter {ids}')
         for i,cid in enumerate(ids):
             await pg.evaluate(f"document.querySelectorAll('.rail a')[{i}].click()"); await pg.wait_for_timeout(700)
             r=await pg.evaluate(f"(()=>{{const s=document.getElementById('{cid}');return [Math.round(s.getBoundingClientRect().top),document.getElementById('chapname').textContent,s.dataset.name]}})()")

@@ -160,3 +160,136 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 /* three printed words that light in turn (What you can expect: Clarity. Care. Celebration.) reuse the trio; CELEBRATION. is the widest word, 10.86em measured (divisor 11.2), so on phones they stack */
 .trio.t-ccc{font-size:min(clamp(20px,5.4vw,104px),calc((100vw - 2 * var(--pad)) / 11.2));flex-direction:column;gap:.12em}
 @media (prefers-reduced-motion:reduce){.beat .trio span{transition:none}.pulse{transition:none}}
+
+/* ===== Stage B: blocks shared with the Auction journey, then the Private Treaty overrides ===== */
+/* ---------- 5 MEET YOUR BUYING JOURNEY: a vertical path, a point of light walks the five stops ---------- */
+#journey{background:var(--wine2);height:420vh}
+.jpin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,90px);align-items:center;align-content:center}
+.jhead{position:relative;z-index:2}
+/* JOURNEY is the widest word, 7.09em measured, divisor 7.3. The column is about 47% of the pin minus the gap, so size from the column: (min(47vw, 560px) ...) */
+.b-meet{display:flex;flex-direction:column;font-size:min(clamp(20px,6.6vw,128px),calc((100vw - 2 * var(--pad) - clamp(24px,5vw,90px)) * .46 / 7.3))}
+.b-meet span{display:block}
+.b-meet span:nth-child(2){color:var(--pink)}
+.jpath{position:relative;z-index:2;display:grid;gap:clamp(10px,2.6vh,28px);padding-left:clamp(44px,5.4vw,84px);counter-reset:j}
+/* the rail the light walks on: a hairline down the left of the numerals */
+/* no rail line: it ran straight through the numerals (Troy, 7 Dec 2026). The point of light alone marks the active step. */
+/* inactive steps stay at 0.84 opacity or higher: butter 8.5:1 and pink numeral 3.3:1 on wine2 (calculated; at the old 0.38 they measured 2.65 and 1.69 and FAILED). The active step is shown by the light, a rule, a larger numeral and full opacity, not by dimming the others into illegibility. */
+.jpath li{position:relative;display:block;opacity:.84;transition:opacity .6s var(--ease),transform .6s var(--ease);transform-origin:left center}
+.jpath li.is-on{opacity:1;transform:translateX(6px)}
+.jpath li.is-on .jn{color:var(--butter)}
+.jpath li.is-done{opacity:.9}
+.jpath li::before{content:"";position:absolute;left:calc(-1 * clamp(44px,5.4vw,84px) - 4px);top:.1em;bottom:.1em;width:3px;background:var(--butter);transform:scaleY(0);transform-origin:top;transition:transform .6s var(--ease)}
+.jpath li.is-on::before{transform:scaleY(1)}
+.jn{position:absolute;left:calc(-1 * clamp(44px,5.4vw,84px));top:-.08em;width:clamp(32px,4vw,64px);font:700 clamp(24px,3.6vw,56px)/1 var(--f-d);letter-spacing:-.05em;color:var(--pink)}
+.jpath h3{font:600 var(--t-label)/1.35 var(--f-b);letter-spacing:.22em;text-transform:uppercase;color:var(--butter)}
+.jpath p{font-family:var(--f-e);font-weight:200;font-size:clamp(22px,2.7vw,46px);line-height:1.1;letter-spacing:-.02em;margin-top:.25em}
+/* the point of light: positioned by JS along the rail (custom property --jy, 0 to 1 of the path height) */
+.jlight{position:absolute;z-index:3;left:var(--jleft,-99px);top:var(--jtop,0px);width:16px;height:16px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 6px rgba(248,223,124,.22),0 0 26px 6px rgba(248,223,124,.45);transition:top .5s var(--ease);pointer-events:none}
+/* pro tip drawer (shared by every chapter that carries one) */
+.tipwrap{position:absolute;z-index:5;left:var(--pad);bottom:clamp(104px,15vh,140px);max-width:min(560px,calc(100vw - 2 * var(--pad)))}
+.tipbtn{appearance:none;background:transparent;border:1.5px solid var(--butter);color:var(--butter);font:600 var(--t-label)/1 var(--f-b);letter-spacing:.22em;text-transform:uppercase;padding:12px 18px;border-radius:99px;cursor:pointer;display:inline-flex;gap:10px;align-items:center;min-height:44px}
+.tipbtn::after{content:"+";font-weight:700;transition:transform .3s var(--ease)}
+.tipbtn[aria-expanded=true]::after{transform:rotate(45deg)}
+.tipbtn:hover{background:rgba(248,223,124,.12)}
+.tipbody{margin-top:12px;font:400 var(--t-body)/1.55 var(--f-b);color:#fff;background:rgba(26,6,16,.78);border-left:3px solid var(--butter);padding:14px 18px}
+@media (max-width:820px){
+  /* on phones the tip drawer joins the flow under the content (a pinned absolute tip cannot know how tall the path is at 320x640) */
+  .tipwrap{position:relative;left:auto;bottom:auto;max-width:none;margin-top:clamp(4px,1.2vh,14px)}
+  .jpin{grid-template-columns:minmax(0,1fr);align-content:start;padding-top:clamp(70px,11vh,100px);gap:clamp(14px,2.4vh,26px)}
+  /* heading also capped by height so heading + five steps + tip fit above the foot row on 320x640: the stack is about 2.1 heading lines of 1.0 plus steps */
+  .b-meet{flex-direction:row;flex-wrap:wrap;gap:0 .3em;font-size:min(clamp(20px,9vw,64px),calc((100vw - 2 * var(--pad)) / 7.3),calc((100vh - 360px) / 3.2))}
+  .jpath{gap:clamp(6px,1.6vh,18px)}
+  /* no sideways nudge on phones: at 320 the 6px shift pushed 'Navigate with confidence:' 2px past the page pad (measured). The rule and numeral colour mark the active step. */
+  .jpath li.is-on{transform:none}
+  .jpath p{font-size:clamp(18px,5.4vw,30px)}
+  .jlight{display:none}
+}
+/* desktop: the light is the marker, so the per-step rule is phone-only (two markers side by side read as clutter) */
+@media (min-width:821px){
+  .jpath li::before{display:none}
+}
+
+/* ---------- 6 NSW BUYING PROCESS: beats plus a ten-stop rail ---------- */
+#process{background:var(--wine);height:1200vh}
+/* PROCESS is the widest title word (7.13em measured, divisor 7.4); also capped by height so three lines plus the Ivy line fit at 1280x720 */
+.b-proc{font-size:min(clamp(20px,9vw,170px),calc((100vw - 2 * var(--pad)) / 7.4),calc((100vh - 300px) / 3.7))}
+.pby{font-size:clamp(28px,4.4vw,80px);margin-top:.15em}
+.beat .pby em{color:#fff}
+/* UNCONDITIONAL is the widest step word (12.34em measured, divisor 12.75) */
+.b-step{font-size:min(clamp(20px,6vw,110px),calc((100vw - 2 * var(--pad)) / 12.75))}
+.pnum{display:block;font:700 clamp(34px,5vw,84px)/1 var(--f-d);letter-spacing:-.05em;color:var(--butter);margin-bottom:clamp(8px,1.6vh,18px)}
+.pline{font-size:clamp(24px,3.4vw,56px);margin-top:clamp(10px,2vh,22px);max-width:24ch;color:#fff}
+/* the rail: decoration (aria-hidden). Hidden on the title beat, shown from stop 1. Sits under the header, above the stage. */
+.prail{position:absolute;z-index:3;left:var(--pad);right:var(--pad);top:clamp(70px,11vh,112px);display:flex;justify-content:space-between;align-items:center;opacity:0;transition:opacity .6s var(--ease)}
+.prail.is-show{opacity:1}
+.prail::before{content:"";position:absolute;left:11px;right:11px;top:50%;height:2px;margin-top:-1px;background:rgba(255,255,255,.3)}
+.prail li{position:relative;z-index:1}
+.prail li i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid #fff;background:var(--night);color:#fff;font:600 11px/1 var(--f-b);font-style:normal;transition:background .4s,border-color .4s,color .4s,transform .4s var(--ease)}
+.prail li.is-done i{background:var(--pinkdeep);border-color:var(--pinkdeep)}
+.prail li.is-here i{background:var(--butter);border-color:var(--butter);color:var(--night);transform:scale(1.35)}
+.pmark{position:absolute;z-index:0;top:50%;left:calc(11px + (100% - 22px) * var(--pm,0));width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(248,223,124,.22);box-shadow:0 0 22px 6px rgba(248,223,124,.4);transition:left .7s var(--ease)}
+@media (prefers-reduced-motion:reduce){.pmark,.prail li i,.jpath li,.jlight{transition:none}}
+
+/* ---------- 7 THE FUNDAMENTALS: beats plus a five-part readiness bar ---------- */
+#fundamentals{background:var(--wine2);height:820vh}
+/* TO PURCHASE is the widest line (10.62em measured, divisor 10.95); height cap for two lines plus the Ivy line */
+.b-ready{font-size:min(clamp(20px,8vw,150px),calc((100vw - 2 * var(--pad)) / 10.95),calc((100vh - 300px) / 2.9))}
+/* the bar: decoration (aria-hidden), five segments, same band as the process rail */
+.fbar{position:absolute;z-index:3;left:var(--pad);right:var(--pad);top:clamp(76px,12vh,118px);display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:clamp(4px,.8vw,12px);opacity:0;transition:opacity .6s var(--ease)}
+.fbar.is-show{opacity:1}
+.fbar li{height:5px;border-radius:3px;background:rgba(255,255,255,.3);transition:background .5s var(--ease),transform .5s var(--ease);transform-origin:left}
+.fbar li.is-done{background:#fff}
+.fbar li.is-here{background:var(--butter);transform:scaleY(1.8)}
+@media (prefers-reduced-motion:reduce){.fbar li{transition:none}}
+
+/* ---------- 8 HOW TO MAKE AN OFFER: beats plus a six-button strip ---------- */
+#offer{background:var(--wine);height:920vh}
+/* HOW TO BUY is the widest line (9.66em measured, divisor 9.95) */
+.b-buy{font-size:min(clamp(20px,8.6vw,160px),calc((100vw - 2 * var(--pad)) / 9.95),calc((100vh - 340px) / 2.9))}
+.htabs{position:absolute;z-index:4;left:var(--pad);top:clamp(66px,10.5vh,104px);display:flex;gap:clamp(5px,1vw,14px);opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
+.htabs.is-show{opacity:1;visibility:visible}
+/* numerals: white on night 19.5:1, night on butter 14.7:1, white on pinkdeep 6.0:1 (calculated) */
+.htabs button{appearance:none;cursor:pointer;width:44px;height:44px;border-radius:12px;border:1.5px solid #fff;background:var(--night);color:#fff;font:700 15px/1 var(--f-d);transition:background .4s,border-color .4s,color .4s,transform .4s var(--ease)}
+.htabs li.is-done button{background:var(--pinkdeep);border-color:var(--pinkdeep)}
+.htabs li.is-here button{background:var(--butter);border-color:var(--butter);color:var(--night);transform:translateY(-3px)}
+@media (max-width:360px){.htabs button{width:40px}}
+/* ---------- 9 DEALING WITH AGENTS, VENDORS, PRIVATE SELLERS: beats plus a three-card deck ---------- */
+#dealing{background:var(--wine2);height:460vh}
+/* AGENTS, VENDORS, is the widest line (14.40em measured, divisor 14.85) */
+.b-deal{font-size:min(clamp(16px,6.2vw,118px),calc((100vw - 2 * var(--pad)) / 14.85),calc((100vh - 300px) / 3.1))}
+.deck{display:grid;gap:clamp(8px,1.6vh,16px);max-width:min(880px,100%)}
+.deck li{border:1.5px solid rgba(255,255,255,.34);border-left-width:4px;border-radius:6px}
+.dbtn{appearance:none;background:transparent;border:0;cursor:pointer;width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:48px;padding:12px clamp(14px,2vw,26px);color:var(--butter);font:600 var(--t-label)/1.35 var(--f-b);letter-spacing:.2em;text-transform:uppercase}
+.dbtn::after{content:"+";font-weight:700;font-size:1.3em;letter-spacing:0;transition:transform .3s var(--ease)}
+.dbtn[aria-expanded=true]::after{transform:rotate(45deg)}
+.dbody{padding:0 clamp(14px,2vw,26px) clamp(14px,2.2vh,22px);font-family:var(--f-e);font-weight:200;font-size:clamp(19px,2.3vw,36px);line-height:1.18;letter-spacing:-.01em;color:#fff;max-width:32ch}
+
+/* ----- Private Treaty overrides (Stage B) ----- */
+#journey{height:420vh}
+#process{height:1200vh}
+#fundamentals{height:720vh}
+#offer{height:720vh}
+#dealing{height:400vh}
+/* PRE-SETTLEMENT is the widest step word (13.85em measured, divisor 14.3) */
+.b-step{font-size:min(clamp(18px,5.4vw,100px),calc((100vw - 2 * var(--pad)) / 14.3))}
+/* TO PURCHASE: is the widest line (10.89em measured, divisor 11.25) */
+.b-ready{font-size:min(clamp(20px,8vw,150px),calc((100vw - 2 * var(--pad)) / 11.25),calc((100vh - 300px) / 2.9))}
+/* MAKE AN is the widest line (6.94em measured, divisor 7.2); three lines */
+.b-offer{font-size:min(clamp(20px,9vw,170px),calc((100vw - 2 * var(--pad)) / 7.2),calc((100vh - 300px) / 3.1))}
+/* step 4 of the journey is a long line here, so the step text is a touch smaller than the Auction's */
+.jpath p{font-size:clamp(20px,2.3vw,40px)}
+/* the offer letter: decoration (aria-hidden). Five ruled lines, each written in butter as its point is reached; a short signature line at the pro tip. Top right, under the header. */
+.oletter{position:absolute;z-index:3;right:var(--pad);top:clamp(70px,11vh,110px);--lw:clamp(54px,6.4vw,96px);width:var(--lw);height:calc(var(--lw) * 1.28);box-sizing:border-box;border:1.5px solid rgba(255,255,255,.6);border-radius:4px;background:rgba(255,255,255,.06);/* padding from the letter's own width: a percentage would be taken from the full page width (measured: the letter came out 540px wide at 1920) */padding:calc(var(--lw) * .17) calc(var(--lw) * .15) calc(var(--lw) * .15);display:flex;flex-direction:column;justify-content:space-between;opacity:0;transition:opacity .6s var(--ease)}
+.oletter.is-show{opacity:1}
+.oletter li{position:relative;height:2px;background:rgba(255,255,255,.28)}
+.oletter li:nth-child(2){width:84%}.oletter li:nth-child(3){width:94%}.oletter li:nth-child(4){width:68%}.oletter li:nth-child(5){width:88%}
+.oletter li::after{content:"";position:absolute;inset:0;background:var(--butter);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.oletter li.is-done::after,.oletter li.is-here::after{transform:scaleX(1)}
+.oletter .osig{width:42%;align-self:flex-end;height:3px;border-radius:2px;background:transparent}
+/* cards carry paragraphs here */
+.dbody{font-size:clamp(16px,1.7vw,26px);line-height:1.22;max-width:48ch}
+.dbody p+p{margin-top:.55em}
+@media (max-width:820px){.jpath p{font-size:clamp(17px,4.8vw,28px)}}
+@media (prefers-reduced-motion:reduce){.oletter li::after,.oletter{transition:none}}
+/* 320 wide: step 4 runs to three lines here, and with the tip open the stack ran 7px into the foot row (measured), so the smallest phones tighten the steps */
+@media (max-width:360px){.jpath p{font-size:16px}.jpath{gap:4px}.tipbody{padding:10px 14px;margin-top:8px}}

@@ -6,8 +6,8 @@ Concept: move quietly, strike with purpose. Pencil to ink: one thin line along t
 
 Built in stages A to E, each verified and pushed before the next.
 
-* Stage A (this release): intro, The meaning, Welcome, Why we are different, What you can expect (printed pp1 to 7), and the ink line.
-* Stage B: Meet your buying journey, NSW buying process, The fundamentals, How to make an offer, Dealing with agents, vendors, private sellers.
+* Stage A (live): intro, The meaning, Welcome, Why we are different, What you can expect (printed pp1 to 7), and the ink line.
+* Stage B (this release): Meet your buying journey (five steps, Pro Tip 1), NSW buying process (ten-stop rail; the line turns to ink at Exchange), The fundamentals (readiness bar), How to make an offer (the offer letter), Dealing with agents, vendors, private sellers (three cards), with pro tips 1 to 5 (printed pp8 to 15).
 * Stage C: Tools and tips for buyers, Buyer myth busters, Buyer power moves, the checklist.
 * Stage D: Types of private treaty, Jargon and lingo, Auction specific.
 * Stage E: Close, Contents menu, full regression, Drive backup.
@@ -20,5 +20,7 @@ Text added by the journey is listed in docs/added-lines.md. The creative brief i
 * `jaudit.py` every beat at nine widths, 1920 to 320: text inside the page pad, below the header, above the foot row.
 * `jintro.py` the intro at nine widths and under reduced motion.
 * `jcontrast.py`, `jccontrast.py` contrast measured on real pixels with the text hidden, count above zero.
-* `jink.py` the ink line: the maths, the written line following page progress, pencil everywhere until Exchange, clear of the foot row at nine widths, reduced motion.
+* `jink.py` the ink line: the maths, the written line following page progress, pencil until Exchange and ink after it, clear of the foot row at nine widths, reduced motion.
 * `jtoys.py` the two sets of three words light in print order with the matching definition; dots; chapter rail; at desktop and phone width.
+* `jtoysB.py` Stage B interactive pieces: five-step path and tip drawer, ten-stop rail, the ink turning at Exchange and staying ink, readiness bar, offer letter, card deck, at desktop and phone widths.
+* `jchap.py`, `jdot.py`, `jdeck.py` layout of the five-step chapter with the tip open, the point of light touching no text, and the card deck with each card open, at nine widths.

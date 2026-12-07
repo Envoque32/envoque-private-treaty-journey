@@ -32,7 +32,11 @@
   const inkBox = $("#pulse"), written = $("#pl2"), inkWord = $("#inkword");
   const PENCIL = [239, 213, 226], INK = [248, 223, 124];
   function inkAt(y) {
-    const pts = secs.map(s => ({ mid: s.offsetTop + s.offsetHeight / 2, k: +s.dataset.ink || 0 }));
+    /* a chapter can carry data-inkstep="beat:value": the ink holds at that value until the given beat starts, then jumps to the chapter's own value (Exchange) */
+    const pts = [];
+    secs.forEach(s => { const k = +s.dataset.ink || 0;
+      if (s.dataset.inkstep) { const [b, v] = s.dataset.inkstep.split(":").map(Number), n = $$(".beat", s).length, y0 = s.offsetTop + (s.offsetHeight - innerHeight) * (b / n) + innerHeight * .5; pts.push({ mid: y0 - 1, k: v }, { mid: y0, k }); }
+      pts.push({ mid: s.offsetTop + s.offsetHeight / 2, k }); });
     if (y <= pts[0].mid) return pts[0].k;
     for (let i = 1; i < pts.length; i++) if (y <= pts[i].mid) { const a = pts[i - 1], b = pts[i], t = (y - a.mid) / (b.mid - a.mid), e = t * t * (3 - 2 * t); return a.k + (b.k - a.k) * e; }
     return pts[pts.length - 1].k;
@@ -60,7 +64,7 @@
     const beats = $$(".beat", sec), dots = $(".dots", sec), bg = $(".bgimg", sec);
     beats.forEach(() => dots.appendChild(document.createElement("i")));
     return { sec, beats, dotEls: $$("i", dots), bg, last: -1, trio: $$(".trio span", sec), trioLine: $$(".trio-d li", sec), lastTrio: -1,
-      trioBeat: beats.findIndex(b => $(".trio", b)), rail: $(".prail, .fbar, .htabs", sec), ticks: $$(".prail li, .fbar li, .htabs li", sec), flips: beats.map(b => $(".mbtn", b)), lastFlip: "", ctrls: beats.map(b => $$("a[href], button, input", b)), tabs: $$(".htabs button", sec), tabsOn: null };
+      trioBeat: beats.findIndex(b => $(".trio", b)), rail: $(".prail, .fbar, .htabs, .oletter", sec), ticks: $$(".prail li, .fbar li, .htabs li, .oletter li", sec), flips: beats.map(b => $(".mbtn", b)), lastFlip: "", ctrls: beats.map(b => $$("a[href], button, input", b)), tabs: $$(".htabs button", sec), tabsOn: null };
   });
   /* which beats show the photographic backdrop */
   const BG = { meaning: [1, 3], welcome: [1, 4] };
@@ -70,7 +74,11 @@
     meaning: ["pinkdeep", "wine2", "charcoal", "wine", "rose", "night"],
     welcome: ["pinkdeep", "charcoal", "wine2", "night", "charcoal", "pinkdeep"],
     different: ["wine2", "charcoal", "rose", "wine"],
-    expect: ["night", "wine2", "charcoal", "wine"]
+    expect: ["night", "wine2", "charcoal", "wine"],
+    process: ["wine", "wine2", "charcoal", "night", "wine", "wine2", "charcoal", "wine", "wine2", "night", "pinkdeep", "night"],
+    fundamentals: ["wine2", "charcoal", "wine", "night", "wine2", "charcoal", "night"],
+    offer: ["wine", "charcoal", "wine2", "night", "wine", "charcoal", "night"],
+    dealing: ["wine2", "night", "charcoal"]
   };
 
   /* ---------- pro tip drawers (every chapter that carries one) ---------- */
@@ -78,6 +86,21 @@
     const body = document.getElementById(btn.getAttribute("aria-controls"));
     btn.addEventListener("click", () => { const open = btn.getAttribute("aria-expanded") !== "true"; btn.setAttribute("aria-expanded", open); body.hidden = !open; });
   });
+  /* ---------- 5 journey path: five steps lit in turn, the point of light sits beside the active numeral ---------- */
+  const JS5 = $("#journey"), jItems = $$("#jpath li"), jLight = $("#jlight");
+  if (JS5) $$(".dots", JS5).forEach(d => { for (let k = 0; k < jItems.length; k++) d.appendChild(document.createElement("i")); });
+  function updatePath(prog) {
+    const n = jItems.length, idx = Math.min(n - 1, Math.floor(prog * n * .999));
+    jItems.forEach((li, k) => { li.classList.toggle("is-on", k === idx); li.classList.toggle("is-done", k < idx); });
+    const pr = $(".jpin", JS5).getBoundingClientRect(), nr = $(".jn", jItems[idx]).getBoundingClientRect(), jr = $("#jpath").getBoundingClientRect();
+    jLight.style.setProperty("--jtop", (nr.top + nr.height / 2 - 8 - pr.top).toFixed(1) + "px");
+    jLight.style.setProperty("--jleft", (jr.left - pr.left - 30).toFixed(1) + "px");
+    JS5.dataset.step = idx + 1;
+    $$(".dots i", JS5).forEach((d, k) => d.classList.toggle("is-on", k === idx));
+  }
+  /* ---------- card deck: one card open at a time ---------- */
+  $$(".deck").forEach(deck => { const btns = $$(".dbtn", deck);
+    btns.forEach(btn => btn.addEventListener("click", () => btns.forEach(b => { const open = b === btn; b.setAttribute("aria-expanded", open); document.getElementById(b.getAttribute("aria-controls")).hidden = !open; }))); });
   function setFlip(btn, open) { btn.setAttribute("aria-expanded", open); document.getElementById(btn.getAttribute("aria-controls")).hidden = !open; }
   pinned.forEach(p => p.ctrls.forEach(cs => cs.forEach(c => c.setAttribute("tabindex", "-1"))));
 
@@ -90,6 +113,7 @@
     document.documentElement.style.setProperty("--sp", sp.toFixed(4));
     inkBox.classList.toggle("is-on", y > 40);
     drawInk(y, sp);
+    if (JS5) { const r = JS5.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) updatePath(clamp(-r.top / (r.height - vh))); }
 
     pinned.forEach(p => {
       const r = p.sec.getBoundingClientRect();
