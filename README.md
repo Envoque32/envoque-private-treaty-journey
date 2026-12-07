@@ -7,8 +7,8 @@ Concept: move quietly, strike with purpose. Pencil to ink: one thin line along t
 Built in stages A to E, each verified and pushed before the next.
 
 * Stage A (live): intro, The meaning, Welcome, Why we are different, What you can expect (printed pp1 to 7), and the ink line.
-* Stage B (this release): Meet your buying journey (five steps, Pro Tip 1), NSW buying process (ten-stop rail; the line turns to ink at Exchange), The fundamentals (readiness bar), How to make an offer (the offer letter), Dealing with agents, vendors, private sellers (three cards), with pro tips 1 to 5 (printed pp8 to 15).
-* Stage C: Tools and tips for buyers, Buyer myth busters, Buyer power moves, the checklist.
+* Stage B (live): Meet your buying journey (five steps, Pro Tip 1), NSW buying process (ten-stop rail; the line turns to ink at Exchange), The fundamentals (readiness bar), How to make an offer (the offer letter), Dealing with agents, vendors, private sellers (three cards), with pro tips 1 to 5 (printed pp8 to 15).
+* Stage C (this release): Tools and tips for buyers, Buyer myth busters (eight flip cards), Buyer power moves (ten squares) and the tickable Buyer's checklist made from the ten printed move headings (printed pp16 to 21).
 * Stage D: Types of private treaty, Jargon and lingo, Auction specific.
 * Stage E: Close, Contents menu, full regression, Drive backup.
 
@@ -24,3 +24,4 @@ Text added by the journey is listed in docs/added-lines.md. The creative brief i
 * `jtoys.py` the two sets of three words light in print order with the matching definition; dots; chapter rail; at desktop and phone width.
 * `jtoysB.py` Stage B interactive pieces: five-step path and tip drawer, ten-stop rail, the ink turning at Exchange and staying ink, readiness bar, offer letter, card deck, at desktop and phone widths.
 * `jchap.py`, `jdot.py`, `jdeck.py` layout of the five-step chapter with the tip open, the point of light touching no text, and the card deck with each card open, at nine widths.
+* `jtoysC.py` Stage C interactive pieces: eight myth cards, the ten squares, the checklist (ticks, ring, keyboard, nothing stored), at five widths.

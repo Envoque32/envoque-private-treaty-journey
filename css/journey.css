@@ -293,3 +293,69 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--butter);outline-off
 @media (prefers-reduced-motion:reduce){.oletter li::after,.oletter{transition:none}}
 /* 320 wide: step 4 runs to three lines here, and with the tip open the stack ran 7px into the foot row (measured), so the smallest phones tighten the steps */
 @media (max-width:360px){.jpath p{font-size:16px}.jpath{gap:4px}.tipbody{padding:10px 14px;margin-top:8px}}
+
+/* ===== Stage C: blocks shared with the Auction journey, then the Private Treaty overrides ===== */
+/* ---------- 10 TOOLS & TIPS: plain beats ---------- */
+#tools{background:var(--wine2);height:920vh}
+/* TOOLS & TIPS is the widest line (10.11em measured, divisor 10.45); three lines, height cap */
+.b-tools{font-size:min(clamp(20px,8vw,150px),calc((100vw - 2 * var(--pad)) / 10.45),calc((100vh - 300px) / 3.1))}
+/* ---------- 11 BUYER MYTH BUSTERS: eight flip cards ---------- */
+#myths{background:var(--wine);height:1300vh}
+/* BUSTERS is the widest word (7.05em measured, divisor 7.3); three lines plus the Ivy line */
+.b-myth{font-size:min(clamp(20px,9vw,170px),calc((100vw - 2 * var(--pad)) / 7.3),calc((100vh - 340px) / 3.9))}
+.myth h3{font:inherit}
+/* front of the card: the myth, large. Flipped: the myth becomes the label and the printed answer takes the stage.
+   Myth beats sit on wine, wine2 or night only: white 12.1 or better, butter 9.13 or better (calculated). No colour transition (it fools the contrast check). */
+.mbtn{appearance:none;background:none;border:0;padding:0;margin:0;display:block;text-align:left;cursor:pointer;color:#fff;font-family:var(--f-e);font-weight:200;font-size:clamp(26px,4.4vw,84px);line-height:1.08;letter-spacing:-.02em;max-width:20ch}
+.mbtn::after{content:"+";display:inline-grid;place-items:center;width:2.4em;height:2.4em;margin-left:.8em;border:1.5px solid var(--butter);border-radius:50%;font:700 clamp(12px,1.2vw,18px)/1 var(--f-b);letter-spacing:0;color:var(--butter);vertical-align:middle}
+.mbtn[aria-expanded=true]{font:600 var(--t-label)/1.4 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--butter);max-width:60ch}
+.mbtn[aria-expanded=true]::after{content:"×";width:2em;height:2em;font-size:12px}
+.mans{margin-top:clamp(12px,2.2vh,24px);font-family:var(--f-e);font-weight:200;font-size:clamp(20px,2.6vw,44px);line-height:1.14;letter-spacing:-.01em;max-width:34ch;color:#fff;animation:bust .5s var(--ease)}
+@keyframes bust{from{opacity:0;transform:translateY(16px)}}
+/* ---------- 12 BUYER POWER MOVES + BUYER'S CHECKLIST ---------- */
+#power{background:var(--wine);height:1200vh}
+/* POWER is the widest word (5.77em measured, divisor 6.0); three lines */
+.b-power{font-size:min(clamp(20px,10vw,190px),calc((100vw - 2 * var(--pad)) / 6.0),calc((100vh - 300px) / 3.1))}
+.beat.cl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center}
+/* AUCTION-DAY is 10.50em measured (divisor 10.85); the heading lives in the left column (0.45 of the row) */
+.b-cl{font-size:min(clamp(18px,4.4vw,84px),calc((100vw - 2 * var(--pad) - clamp(24px,5vw,80px)) * .45 / 10.85))}
+.ring{position:relative;width:clamp(64px,8vw,120px);aspect-ratio:1;margin-top:clamp(12px,2.4vh,26px);flex:0 0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3}
+.ring .rt{stroke:rgba(255,255,255,.3)}
+.ring .rp{stroke:var(--butter);stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:calc(119.4 * (1 - var(--k,0)));transition:stroke-dashoffset .5s var(--ease)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(18px,2vw,30px)/1 var(--f-d);color:#fff}
+.cl.is-full .ring b{color:var(--butter)}
+.ticks{display:grid;gap:2px}
+.ticks label{display:flex;align-items:center;gap:14px;min-height:44px;padding:4px 0;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.22);font:600 var(--t-label)/1.35 var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.ticks input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;margin:0;border:1.5px solid #fff;border-radius:5px;display:grid;place-items:center;cursor:pointer}
+.ticks input:checked{background:var(--butter);border-color:var(--butter)}
+.ticks input:checked::after{content:"";width:10px;height:5px;border-left:2px solid var(--night);border-bottom:2px solid var(--night);transform:rotate(-45deg) translateY(-1px)}
+.ticks input:focus-visible{outline:2px solid var(--butter);outline-offset:3px}
+.ticks input:checked + span{color:var(--butter)}
+/* ----- Private Treaty overrides (Stage C) ----- */
+#tools{height:720vh}
+#myths{height:1080vh}
+#power{height:1340vh}
+/* myth cards may sit on charcoal too: white 10.71, butter 8.08 (calculated) */
+/* the ten squares: decoration (aria-hidden). One square per move, filled as each is passed. Hidden on the checklist beat, which needs the room. */
+.fbar.sq{right:auto;display:flex;gap:6px}
+.fbar.sq li{width:14px;height:14px;border-radius:3px;background:none;border:1.5px solid rgba(255,255,255,.6);box-sizing:border-box;transform:none}
+.fbar.sq li.is-done{background:#fff;border-color:#fff}
+.fbar.sq li.is-here{background:var(--butter);border-color:var(--butter);transform:scale(1.25)}
+.pin:has(.beat.cl.is-on) .fbar{opacity:0}
+/* CHECKLIST is the widest word (8.32em measured, divisor 8.6); the heading lives in the left column (0.45 of the row) */
+.b-cl{font-size:min(clamp(18px,4.6vw,88px),calc((100vw - 2 * var(--pad) - clamp(24px,5vw,80px)) * .45 / 8.6))}
+/* ten rows: a touch tighter than the Auction's seven so the list clears the header and foot row at 1280x720 */
+.ticks label{min-height:42px;padding:3px 0}
+@media (max-width:820px){
+  .beat.cl{grid-template-columns:minmax(0,1fr);gap:8px}
+  .clhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .clhead br{display:none}
+  /* on one line here: BUYER'S CHECKLIST is 15.3em (divisor 15.8), beside the 52px ring */
+  .b-cl{font-size:min(clamp(14px,5vw,34px),calc((100vw - 2 * var(--pad) - 70px) / 15.8))}
+  .ring{width:52px;margin-top:0}
+  .ticks{gap:0}
+  .ticks label{min-height:40px;padding:2px 0;gap:12px;letter-spacing:.1em;line-height:1.25}
+}
+@media (prefers-reduced-motion:reduce){.mans{animation:none}.ring .rp{transition:none}.fbar.sq li{transition:none}}

@@ -15,6 +15,10 @@ The journey carries every printed word of the book (checked by `tools/copycheck.
 | footer 07 | Chapter 07 · The fundamentals | Chapter footer label (navigation). |
 | footer 08 | Chapter 08 · How to make an offer | Chapter footer label (navigation). |
 | footer 09 | Chapter 09 · Dealing with agents, vendors, private sellers | Chapter footer label (navigation). |
+| footer 10 | Chapter 10 · Tools and tips for buyers | Chapter footer label (navigation). |
+| footer 11 | Chapter 11 · Buyer myth busters | Chapter footer label (navigation). |
+| footer 12 | Chapter 12 · Buyer power moves | Chapter footer label (navigation). |
+| checklist title | Buyer’s checklist | Title of the tickable checklist (see below). |
 | title art word meaning | Ènvoque | The big ÈNVOQUE in "The meaning of Ènvoque" is artwork in the print, not live text, so it is carried as text here. |
 | title art word welcome | Ènvoque | The big ÈNVOQUE in "Welcome to Ènvoque" is artwork in the print, carried as text here. |
 
@@ -30,3 +34,7 @@ Stage B notes.
 * The numerals on the ten-stop rail repeat the printed step numbers. The rail, the readiness bar and the small offer letter are decoration (aria-hidden) and carry no words.
 * Dealing with agents, vendors, private sellers: the "low-ball offers" paragraph appears under both Vendors and Private sellers, as printed.
 * Meet your buying journey, step 4 reads "and back you at auction", as printed.
+
+The printed contents page lists an "Auction Day Checklist" on page 21, but the book has no checklist page. So that the entry leads somewhere, the journey adds a tickable "Buyer's checklist" after Buyer power moves. Its ten rows are the ten printed power-move headings, repeated word for word; no new advice is written. The count in the ring is decoration. Nothing is stored or sent, and a reload clears it. The ten squares above the power moves are decoration (aria-hidden).
+
+In Buyer myth busters the printed line "(AND THAT'S OKAY, WE'VE GOT YOU!)" is set in sentence case.

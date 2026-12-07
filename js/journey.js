@@ -78,7 +78,10 @@
     process: ["wine", "wine2", "charcoal", "night", "wine", "wine2", "charcoal", "wine", "wine2", "night", "pinkdeep", "night"],
     fundamentals: ["wine2", "charcoal", "wine", "night", "wine2", "charcoal", "night"],
     offer: ["wine", "charcoal", "wine2", "night", "wine", "charcoal", "night"],
-    dealing: ["wine2", "night", "charcoal"]
+    dealing: ["wine2", "night", "charcoal"],
+    tools: ["wine2", "charcoal", "wine", "night", "wine2", "charcoal", "night"],
+    myths: ["wine", "charcoal", "wine2", "night", "wine", "charcoal", "wine2", "night", "wine", "charcoal"],
+    power: ["wine", "charcoal", "wine2", "night", "wine", "charcoal", "wine2", "night", "wine", "charcoal", "wine2", "night", "wine2"]
   };
 
   /* ---------- pro tip drawers (every chapter that carries one) ---------- */
@@ -102,6 +105,12 @@
   $$(".deck").forEach(deck => { const btns = $$(".dbtn", deck);
     btns.forEach(btn => btn.addEventListener("click", () => btns.forEach(b => { const open = b === btn; b.setAttribute("aria-expanded", open); document.getElementById(b.getAttribute("aria-controls")).hidden = !open; }))); });
   function setFlip(btn, open) { btn.setAttribute("aria-expanded", open); document.getElementById(btn.getAttribute("aria-controls")).hidden = !open; }
+  /* ---------- flip cards (myths): tap, Enter or Space flips a card ---------- */
+  $$(".mbtn").forEach(btn => btn.addEventListener("click", () => setFlip(btn, btn.getAttribute("aria-expanded") !== "true")));
+  /* ---------- checklist: tick the boxes, the ring fills. Nothing is stored or sent. ---------- */
+  $$(".beat.cl").forEach(cl => { const boxes = $$("input[type=checkbox]", cl), ring = $(".ring", cl), num = $(".ring b", cl);
+    const upd = () => { const k = boxes.filter(b => b.checked).length; ring.style.setProperty("--k", (k / boxes.length).toFixed(4)); num.textContent = k; cl.classList.toggle("is-full", k === boxes.length); cl.dataset.done = k; };
+    boxes.forEach(b => b.addEventListener("change", upd)); upd(); });
   pinned.forEach(p => p.ctrls.forEach(cs => cs.forEach(c => c.setAttribute("tabindex", "-1"))));
 
   /* ---------- scroll loop ---------- */
