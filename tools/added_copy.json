@@ -1,0 +1,50 @@
+{
+ "intro_line": {
+  "text": "Move quietly. Strike with purpose. It starts in pencil, and by exchange it is ink.",
+  "sections": [
+   "intro"
+  ]
+ },
+ "cue_label": {
+  "text": "Scroll",
+  "sections": [
+   "intro"
+  ]
+ },
+ "footer_01": {
+  "text": "Chapter 01 · The meaning of Ènvoque",
+  "sections": [
+   "meaning"
+  ]
+ },
+ "footer_02": {
+  "text": "Chapter 02 · Welcome to Ènvoque",
+  "sections": [
+   "welcome"
+  ]
+ },
+ "footer_03": {
+  "text": "Chapter 03 · Why we’re different",
+  "sections": [
+   "different"
+  ]
+ },
+ "footer_04": {
+  "text": "Chapter 04 · What you can expect",
+  "sections": [
+   "expect"
+  ]
+ },
+ "title_art_word_meaning": {
+  "text": "Ènvoque",
+  "sections": [
+   "meaning"
+  ]
+ },
+ "title_art_word_welcome": {
+  "text": "Ènvoque",
+  "sections": [
+   "welcome"
+  ]
+ }
+}
