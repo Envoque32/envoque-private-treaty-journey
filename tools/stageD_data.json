@@ -1,0 +1,213 @@
+{
+ "types": [
+  [
+   "For sale",
+   "Private Treaty isn’t the sleepy cousin of auction, it’s a strategy game for savvy buyers who know how to move quietly and strike with purpose. Each version plays by different rules. Master them, and you’ll outplay the competition without even raising your voice.",
+   "Don’t wait for the crowd, strong early offers with clean terms can knock the seller off their feet before anyone else even blinks."
+  ],
+  [
+   "Silent sale",
+   "No signboard. No open homes. No public campaign. This is the underground scene, where properties are shown to a select few buyers via database or private agent networks. It’s discreet, curated, and relationship-driven. If you’re in, you’re on the inside. If you’re not, you’ll never know it existed.",
+   "You don’t find these, you earn your way in. Stay close to great agents and get yourself into the Buyer’s Club."
+  ],
+  [
+   "Expressions of interest (EOI)",
+   "No price guide. Just a call for serious offers by a certain date. Each buyer submits their best and final. No second rounds, no last-minute auctions. It’s a sealed process designed to draw out real value, without the public theatrics.",
+   "If you’re holding back, you’ve already lost. Go in strong, clear, and complete. Terms matter just as much as price."
+  ],
+  [
+   "Set-date sale",
+   "A private treaty hybrid with a built-in countdown. The home hits the market with a price guide, but all offers must be submitted by a deadline. It’s clean, fair, and quietly competitive, with just enough pressure to keep it spicy.",
+   "Don’t wait for the final bell. Pre-deadline offers with confidence can steal the show before the crowd even lines up."
+  ],
+  [
+   "Tender",
+   "High-stakes. All-in. You submit a formal written offer (price + terms) in a single envelope by the close date, and that’s it. No second chances. The seller picks the most compelling combination of price, terms, and conditions. It’s part chess, part poker.",
+   "A tender isn’t just about numbers, presentation counts. Make your offer feel like a standout moment, not just a spreadsheet."
+  ]
+ ],
+ "gen": [
+  [
+   "Contract of sale",
+   "The official paperwork that makes it real. No handshake deals here."
+  ],
+  [
+   "Cooling-off period",
+   "Your short escape window if you change your mind (but it’ll cost you 0.25% to be exact)."
+  ],
+  [
+   "Holding deposit",
+   "A small upfront payment to hold the property but don’t get cocky, it’s not locked in yet (yep, this is what you lose in your cooling-off champ)."
+  ],
+  [
+   "Deposit (total)",
+   "The big commitment (usually 10%) that says, “I’m serious.”"
+  ],
+  [
+   "Settlement",
+   "The day the money lands and you get the keys, and most likely the debt lol. Cue the champagne!"
+  ],
+  [
+   "Unconditional offer",
+   "No backsies. You’ve put a ring on it! You’re all in."
+  ],
+  [
+   "Vendor",
+   "Fancy word for the seller. You know, the person who owns the home YOU want!"
+  ],
+  [
+   "Pest/building reports",
+   "The “what’s really going on” check. Don’t skip it… #nojokes"
+  ],
+  [
+   "Valuation",
+   "The bank’s opinion on what the place is worth (hint: usually less than yours)."
+  ],
+  [
+   "Strata report",
+   "For apartments/townhouses, your peek into the building’s secrets. WARNING: Sometimes you’ve been catfished!"
+  ],
+  [
+   "Easement",
+   "Someone else’s legal right over part of your land (driveways, pipes, the unsexy stuff)."
+  ],
+  [
+   "Caveat",
+   "A legal “heads up” on the title. Check they don’t owe the DON a ‘favour’."
+  ],
+  [
+   "Conveyancer/solicitor",
+   "Your legal sidekick who keeps you out of trouble (careful though! They can go rogue on you, keep them on task and appropriate)."
+  ],
+  [
+   "Loan pre-approval",
+   "Your ticket to the big dance. You’re ready to make offers. Be careful, you can still get denied entry last minute."
+  ],
+  [
+   "Stamp duty",
+   "The government’s cut. Not optional, #sorrynotsorry."
+  ],
+  [
+   "Settlement period",
+   "The countdown between signing and key handover. Watch the hot water system have a tantrum like a 2-year-old haha."
+  ],
+  [
+   "Pre-settlement inspection",
+   "Your last chance to make sure you’re getting what you paid for. You don’t get what you get, and you can get upset!"
+  ],
+  [
+   "Sales advice",
+   "The agent’s official memo to the lawyers “they said yes!” THIS IS WHERE YOUR SPRINT BEGINS haha."
+  ],
+  [
+   "Exchange of contracts",
+   "The real deal moment, owners are locked in; but you still hold your ‘get out of jail card’ (but not free). This DOES NOT apply under auction conditions."
+  ],
+  [
+   "Title search",
+   "Double-checking who actually owns the place. Watch the agent spin out when the name doesn’t match their owners lol."
+  ],
+  [
+   "Encumbrance",
+   "Any legal baggage attached to the property. This is where you throw the hot potato to your legal team!"
+  ],
+  [
+   "Zoning",
+   "What you can (and can’t) do with the land. Yeah, you may not be able to build that 10-storey house you can’t afford."
+  ],
+  [
+   "Mortgage discharge",
+   "Paying out the seller’s old loan. Yeah, that bank won’t let go until they get paid."
+  ],
+  [
+   "Special conditions",
+   "The fine print that can change everything. Read it! Nuff said."
+  ],
+  [
+   "Gazumping",
+   "When the seller ditches you for a better offer before contracts exchange. Brutal, but legal."
+  ],
+  [
+   "Dutch auction",
+   "An impromptu blind bidding war, bring your A-game. Not a Dutch oven, but just as unpleasant!"
+  ],
+  [
+   "Withdrawal / rescind",
+   "You’re dumping your owner. It’s not me, it’s you!"
+  ],
+  [
+   "Order on agent",
+   "The official docs telling the agent to hand over your keys. Think of it as your keys release papers."
+  ],
+  [
+   "PEXA",
+   "The fancy electronic platform where settlement magic happens. No paper shuffling here."
+  ],
+  [
+   "66W certificate",
+   "Waives cooling-off, locks in deal. The only way Chuck Norris buys property."
+  ],
+  [
+   "Section 10",
+   "(Previously known as a 149 Certificate) The zoning cheat sheet that spells out exactly what you can (and can’t) do with the land. Dream wisely, or risk designing a pool on top of a no-go zone."
+  ]
+ ],
+ "auc": [
+  [
+   "Reserve price",
+   "The seller’s secret ‘passcode’. Once cracked, you’re in the danger zone where every bid could seal the deal."
+  ],
+  [
+   "Vendor bid",
+   "A legal nudge from the auctioneer to kick things off or stir momentum. It’s theatre, strategy, and totally fair game."
+  ],
+  [
+   "Passed in",
+   "The bidding didn’t reach reserve, so the auction ends without a sale. But backstage deals start heating up the second the crowd clears."
+  ],
+  [
+   "On the market",
+   "That magic moment when the reserve’s smashed and the top bid takes it. Gloves off, cue ‘Rocky Music’."
+  ],
+  [
+   "Bidding increments",
+   "Set jumps between bids that control the auction tempo. Move smart, strike fast, and don’t fumble the rhythm."
+  ],
+  [
+   "Registered bidder",
+   "The only players allowed to bid. If your name’s not on the list, you’re not a V.I.P."
+  ],
+  [
+   "Hammer falls",
+   "The gavel slams, the crowd exhales, and you just won… or lost. King & Queen of the ball are being crowned."
+  ],
+  [
+   "Gavel",
+   "The auctioneer’s mic drop. One swing, one sound, and your future changes forever."
+  ],
+  [
+   "Bidding platform",
+   "Openn Negotiation, Realtair, Real Time Agent, Gavl; Online auction platforms where deals go digital. Less yelling, more clicking, but the pressure’s still real."
+  ]
+ ],
+ "letters": [
+  "b",
+  "c",
+  "d",
+  "e",
+  "g",
+  "h",
+  "l",
+  "m",
+  "o",
+  "p",
+  "r",
+  "s",
+  "t",
+  "u",
+  "v",
+  "w",
+  "z",
+  "#"
+ ]
+}

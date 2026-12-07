@@ -112,5 +112,29 @@
   "sections": [
    "power"
   ]
+ },
+ "footer_13": {
+  "text": "Chapter 13 · Types of private treaty",
+  "sections": [
+   "types"
+  ]
+ },
+ "footer_14": {
+  "text": "Chapter 14 · Jargon and lingo",
+  "sections": [
+   "jargon"
+  ]
+ },
+ "lingo_letters": {
+  "text": "All B C D E G H L M O P R S T U V W Z",
+  "sections": [
+   "lingo"
+  ]
+ },
+ "lingo_none": {
+  "text": "No term matches",
+  "sections": [
+   "lingo"
+  ]
  }
 }

@@ -24,6 +24,11 @@ for pg in pages:
         if r['pdf']==pg:
             for w in norm(r['old']): pc[w]-=1
             for w in norm(r['new']): pc[w]+=1
+    # a logged fix that ends its line with a hyphen (10- / storey) makes one word with the start of the next fixed line
+    rows=[r for r in FX if r['pdf']==pg]
+    for i,r in enumerate(rows[:-1]):
+        if r['new'].rstrip().endswith('-') and not r['old'].rstrip().endswith('-'):   # only where the fix itself introduced the hyphen
+            x=norm(r['new'])[-1]; y=norm(rows[i+1]['new'])[0]; pc[x]-=1; pc[y]-=1; pc[x+y]+=1
 # printed page folios and the contents list words are not part of a chapter section: remove folio numbers (digits only) and the cover/contents furniture handled by the caller
 for k in list(pc):
     if k.isdigit(): del pc[k]

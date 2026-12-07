@@ -81,7 +81,9 @@
     dealing: ["wine2", "night", "charcoal"],
     tools: ["wine2", "charcoal", "wine", "night", "wine2", "charcoal", "night"],
     myths: ["wine", "charcoal", "wine2", "night", "wine", "charcoal", "wine2", "night", "wine", "charcoal"],
-    power: ["wine", "charcoal", "wine2", "night", "wine", "charcoal", "wine2", "night", "wine", "charcoal", "wine2", "night", "wine2"]
+    power: ["wine", "charcoal", "wine2", "night", "wine", "charcoal", "wine2", "night", "wine", "charcoal", "wine2", "night", "wine2"],
+    types: ["wine2", "charcoal", "wine", "night", "wine2", "charcoal", "night"],
+    jargon: ["wine2", "night"]
   };
 
   /* ---------- pro tip drawers (every chapter that carries one) ---------- */
@@ -112,6 +114,24 @@
     const upd = () => { const k = boxes.filter(b => b.checked).length; ring.style.setProperty("--k", (k / boxes.length).toFixed(4)); num.textContent = k; cl.classList.toggle("is-full", k === boxes.length); cl.dataset.done = k; };
     boxes.forEach(b => b.addEventListener("change", upd)); upd(); });
   pinned.forEach(p => p.ctrls.forEach(cs => cs.forEach(c => c.setAttribute("tabindex", "-1"))));
+
+  /* ---------- button strip: tapping an icon scrolls to that beat (scroll position stays the single source of truth) ---------- */
+  $$(".htabs").forEach(strip => { const sec = strip.closest("section"), off = +strip.dataset.off || 1, n = $$(".beat", sec).length;
+    $$("button", strip).forEach((btn, k) => btn.addEventListener("click", () => scrollTo({ top: sec.offsetTop + (sec.offsetHeight - innerHeight) * ((k + off + .5) / n), behavior: reduce ? "auto" : "smooth" }))); });
+  /* ---------- the lookup (Jargon and lingo): search and first-letter filter over the forty printed terms ---------- */
+  const LG = $("#lingo");
+  if (LG) { const cards = $$(".lt", LG), q = $("#lq", LG), az = $$(".laz button", LG), cnt = $(".lcount", LG), none = $(".lnone", LG), auc = $("#lauc", LG), gen = $("#lgen", LG), bar = $(".lbar", LG); let letter = "";
+    const key = c => ($("dt", c).textContent + " " + $("dd", c).textContent).toLowerCase();
+    const apply = () => { const s = q.value.trim().toLowerCase(); let n = 0;
+      cards.forEach(c => { const show = (!letter || c.dataset.k === letter) && (!s || key(c).includes(s)); c.hidden = !show; if (show) n++; });
+      cnt.textContent = n + " / " + cards.length; none.hidden = n > 0; LG.dataset.shown = n;
+      auc.hidden = !$$(".lt", auc).some(c => !c.hidden); gen.hidden = !$$(".lt", gen).some(c => !c.hidden);
+      az.forEach(b => b.setAttribute("aria-pressed", b.dataset.k === letter)); };
+    q.addEventListener("input", apply);
+    az.forEach(b => b.addEventListener("click", () => { letter = b.dataset.k === letter ? "" : b.dataset.k; apply(); }));
+    const size = () => LG.style.setProperty("--lbh", bar.offsetHeight + "px"); size(); addEventListener("resize", size);
+    window.__lingoReset = () => { q.value = ""; letter = ""; apply(); };
+    apply(); }
 
   /* ---------- scroll loop ---------- */
   let ticking = false;
@@ -159,6 +179,8 @@
       }
     });
 
+    /* in the flowing lookup the ink band gets a night backing so terms never read through the line */
+    if (LG) { const r = LG.getBoundingClientRect(); inkBox.classList.toggle("is-backed", r.top < vh - 46 && r.bottom > vh - 46); }
     let cur = 0;
     secs.forEach((s, k) => { const r = s.getBoundingClientRect(); if (r.top <= vh * .5) cur = k; });
     railA.forEach((a, k) => a.classList.toggle("is-on", k === cur));
